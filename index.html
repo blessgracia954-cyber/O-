@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For La Monie ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff9ec4,#ffd6e8);
+}
+
+.container{
+    text-align:center;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    z-index:2;
+}
+
+h1{
+    color:#ff2d75;
+}
+
+p{
+    font-size:18px;
+}
+
+button{
+    font-size:18px;
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+#yes{
+    background:#ff2d75;
+    color:white;
+}
+
+#no{
+    background:#ddd;
+    position:relative;
+}
+
+.heart{
+    position:absolute;
+    color:#ff2d75;
+    animation:float 6s linear infinite;
+    user-select:none;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<h1>💖 Will You Be My Girlfriend, La Monie? 💖</h1>
+<p>
+From the moment we met, you've made life brighter.
+No matter what your answer is, I wanted you to know
+you're someone truly special to me. ❤️
+</p>
+
+<button id="yes">Yes ❤️</button>
+<button id="no">No 😅</button>
+
+<h2 id="message"></h2>
+
+</div>
+
+<script>
+
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+const message=document.getElementById("message");
+
+yes.onclick=function(){
+    message.innerHTML="🎉 YES!! ❤️ You just made me the happiest person ever! 🥹💖";
+    createCelebration();
+};
+
+function moveButton(){
+    const x=Math.random()*(window.innerWidth-120);
+    const y=Math.random()*(window.innerHeight-80);
+
+    no.style.position="fixed";
+    no.style.left=x+"px";
+    no.style.top=y+"px";
+}
+
+no.addEventListener("mouseover",moveButton);
+no.addEventListener("click",moveButton);
+
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.className="heart";
+
+    heart.innerHTML=Math.random()>0.5?"❤️":"💖";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(20+Math.random()*20)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function(){
+
+        heart.remove();
+
+    },6000);
+
+}
+
+setInterval(createHeart,300);
+
+function createCelebration(){
+
+    for(let i=0;i<100;i++){
+
+        createHeart();
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
